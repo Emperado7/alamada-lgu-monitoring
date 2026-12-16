@@ -1,9 +1,8 @@
 import axios from 'axios';
 
-// Production backend hosted on Render.
-// For local development, replace with your machine's local IP:
-//   const BASE_URL = 'http://192.168.100.26:3000/api';
-const BASE_URL = 'https://alamada-child-monitoring-system-1.onrender.com/api';
+// Switch between local dev and production by toggling these two lines:
+const BASE_URL = 'https://alamada-lgu-backend.onrender.com/api';
+// const BASE_URL = 'http://10.0.5.64:3000/api'; // local dev
 
 const api = axios.create({
   baseURL: BASE_URL,
