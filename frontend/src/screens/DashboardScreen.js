@@ -381,16 +381,16 @@ const styles = StyleSheet.create({
     shadowColor: '#000', shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.07, shadowRadius: 3,
   },
-  sectionHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12, gap: 6 },
-  sectionTitle:  { fontSize: 15, fontWeight: '700', color: '#1A237E' },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12, gap: 6, justifyContent: 'space-between' },
+  sectionTitle:  { fontSize: 15, fontWeight: '700', color: '#1A237E', flex: 1 },
   sectionSub:    { fontSize: 12, color: '#90A4AE' },
   sectionTag: {
-    marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', gap: 3,
+    flexDirection: 'row', alignItems: 'center', gap: 3,
     backgroundColor: '#F5F5F5', borderRadius: 20,
     paddingHorizontal: 8, paddingVertical: 3,
   },
   sectionTagText: { fontSize: 11, color: '#78909C', fontWeight: '600' },
-  viewAll: { marginLeft: 'auto', fontSize: 12, color: GREEN, fontWeight: '600' },
+  viewAll: { fontSize: 12, color: GREEN, fontWeight: '600' },
 
   /* Chart */
   chartBar: { width: 12, backgroundColor: GREEN, borderRadius: 4 },

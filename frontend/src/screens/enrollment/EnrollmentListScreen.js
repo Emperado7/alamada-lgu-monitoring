@@ -401,7 +401,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center',
     paddingHorizontal: 12, paddingTop: 10, paddingBottom: 8, gap: 8,
   },
-  showLabel:  { fontSize: 12, color: '#78909C', whiteSpace: 'nowrap' },
+  showLabel:  { fontSize: 12, color: '#78909C' },
   showCount:  { fontWeight: '700', color: '#1A237E' },
   searchWrap: {
     flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6,
