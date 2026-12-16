@@ -8,6 +8,7 @@ const authRoutes       = require('./routes/auth');
 const enrollmentRoutes = require('./routes/enrollment');
 const attendanceRoutes = require('./routes/attendance');
 const reportsRoutes    = require('./routes/reports');
+const parentRoutes     = require('./routes/parent');
 
 const app  = express();
 const PORT = process.env.PORT || 3000;
@@ -29,6 +30,7 @@ app.use('/api/auth',       authRoutes);
 app.use('/api/enrollment', enrollmentRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/reports',    reportsRoutes);
+app.use('/api/parent',     parentRoutes);
 
 // ── 404 ───────────────────────────────────────────────────────────────────────
 app.use((_req, res) => res.status(404).json({ error: 'Route not found.' }));

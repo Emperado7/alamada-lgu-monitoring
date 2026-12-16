@@ -35,10 +35,17 @@ async function initializeSchema() {
       status            TEXT    NOT NULL DEFAULT 'Active',
       photo_url         TEXT,
       notes             TEXT,
+      parent_user_id    INTEGER REFERENCES users(id) ON DELETE SET NULL,
       created_at        TEXT    NOT NULL DEFAULT (datetime('now')),
       updated_at        TEXT    NOT NULL DEFAULT (datetime('now'))
     )
   `);
+
+  // Add parent_user_id column if upgrading existing database
+  try {
+    db.exec(`ALTER TABLE children ADD COLUMN parent_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL`);
+    console.log('[DB] Added parent_user_id column to children table.');
+  } catch (_) { /* column already exists */ }
 
   // ── Attendance ─────────────────────────────────────────────────────────────
   db.exec(`
@@ -55,13 +62,19 @@ async function initializeSchema() {
   `);
 
   // ── Default admin ─────────────────────────────────────────────────────────
-  const existing = db.prepare(`SELECT id FROM users WHERE username = 'admin'`).get();
-  if (!existing) {
-    db.prepare(`
-      INSERT INTO users (username, password, full_name, role)
-      VALUES (?, ?, ?, ?)
-    `).run('admin', 'admin123', 'System Administrator', 'admin');
+  const admin = db.prepare(`SELECT id FROM users WHERE username = 'admin'`).get();
+  if (!admin) {
+    db.prepare(`INSERT INTO users (username, password, full_name, role) VALUES (?, ?, ?, ?)`)
+      .run('admin', 'admin123', 'System Administrator', 'admin');
     console.log('[DB] Default admin created  →  username: admin  password: admin123');
+  }
+
+  // ── Default staff ─────────────────────────────────────────────────────────
+  const staff = db.prepare(`SELECT id FROM users WHERE username = 'staff1'`).get();
+  if (!staff) {
+    db.prepare(`INSERT INTO users (username, password, full_name, role) VALUES (?, ?, ?, ?)`)
+      .run('staff1', 'staff123', 'Default Staff', 'staff');
+    console.log('[DB] Default staff created  →  username: staff1  password: staff123');
   }
 
   console.log('[DB] Schema ready.');

@@ -40,6 +40,8 @@ router.post('/', (req, res) => {
     lrn, first_name, middle_name, last_name, birth_date, gender,
     address, guardian_name, guardian_contact, guardian_relation,
     enrollment_year, enrollment_date, status = 'Active', photo_url, notes,
+    // Optional: create a parent account at the same time
+    parent_username, parent_password,
   } = req.body;
 
   if (!first_name || !last_name || !birth_date || !gender || !guardian_name || !enrollment_year)
@@ -48,24 +50,44 @@ router.post('/', (req, res) => {
     return res.status(400).json({ error: 'gender must be Male or Female.' });
 
   const age = computeAge(birth_date);
-  try {
+
+  const doEnroll = db.transaction(() => {
+    // Create parent user first if credentials provided
+    let parent_user_id = null;
+    if (parent_username && parent_password) {
+      const pResult = db.prepare(`
+        INSERT INTO users (username, password, full_name, role) VALUES (?, ?, ?, 'parent')
+      `).run(parent_username, parent_password, guardian_name);
+      parent_user_id = pResult.lastInsertRowid;
+    }
+
     const result = db.prepare(`
       INSERT INTO children
         (lrn, first_name, middle_name, last_name, birth_date, age, gender,
          address, guardian_name, guardian_contact, guardian_relation,
-         enrollment_year, enrollment_date, status, photo_url, notes)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+         enrollment_year, enrollment_date, status, photo_url, notes, parent_user_id)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     `).run(
       lrn || null, first_name, middle_name || null, last_name, birth_date, age, gender,
       address || null, guardian_name, guardian_contact || null, guardian_relation || null,
       enrollment_year, enrollment_date || new Date().toISOString().split('T')[0],
-      status, photo_url || null, notes || null,
+      status, photo_url || null, notes || null, parent_user_id,
     );
-    const child = db.prepare(`SELECT * FROM children WHERE id = ?`).get(result.lastInsertRowid);
-    res.status(201).json({ message: 'Child enrolled successfully.', child });
+
+    return { childId: result.lastInsertRowid, parent_user_id };
+  });
+
+  try {
+    const { childId, parent_user_id } = doEnroll();
+    const child = db.prepare(`SELECT * FROM children WHERE id = ?`).get(childId);
+    res.status(201).json({
+      message: 'Child enrolled successfully.',
+      child,
+      parent_account_created: !!parent_user_id,
+    });
   } catch (err) {
     if (err.message.includes('UNIQUE'))
-      return res.status(409).json({ error: 'A child with this LRN already exists.' });
+      return res.status(409).json({ error: 'A child with this LRN or a user with this username already exists.' });
     throw err;
   }
 });

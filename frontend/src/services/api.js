@@ -74,4 +74,27 @@ export const getAgeDistribution = (params = {}) =>
 export const getAvailableYears = () =>
   api.get('/reports/available-years');
 
+// ── Parent (read-only view for parent role) ───────────────────────────────────
+export const getParentChild = (parent_user_id) =>
+  api.get('/parent/child', { params: { parent_user_id } });
+
+export const getParentAttendance = (parent_user_id, params = {}) =>
+  api.get('/parent/attendance', { params: { parent_user_id, ...params } });
+
+export const getParentAttendanceSummary = (parent_user_id, params = {}) =>
+  api.get('/parent/attendance/summary', { params: { parent_user_id, ...params } });
+
+// ── Parent account management (admin/staff only) ──────────────────────────────
+export const createParentAccount = (data) =>
+  api.post('/auth/parent-account', data);
+
+export const getUsers = (role) =>
+  api.get('/auth/users', { params: role ? { role } : {} });
+
+export const createUser = (data) =>
+  api.post('/auth/users', data);
+
+export const deleteUser = (id) =>
+  api.delete(`/auth/users/${id}`);
+
 export default api;
