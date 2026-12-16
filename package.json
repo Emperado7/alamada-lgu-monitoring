@@ -1,0 +1,11 @@
+{
+  "name": "alamada-lgu-monitoring-system",
+  "version": "1.0.0",
+  "description": "Mobile-Based Monitoring System of Children at Alamada LGU Learning Center",
+  "scripts": {
+    "backend": "npm --prefix backend start",
+    "backend:dev": "npm --prefix backend run dev",
+    "frontend": "npm --prefix frontend start",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install"
+  }
+}
