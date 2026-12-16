@@ -18,6 +18,7 @@ import AttendanceScreen        from '../screens/attendance/AttendanceScreen';
 import AttendanceHistoryScreen from '../screens/attendance/AttendanceHistoryScreen';
 import ReportsScreen           from '../screens/ReportsScreen';
 import UsersScreen             from '../screens/UsersScreen';
+import NotificationsScreen     from '../screens/NotificationsScreen';
 
 // ── Parent screens ────────────────────────────────────────────────────────────
 import ParentDashboardScreen  from '../screens/ParentDashboardScreen';
@@ -46,6 +47,7 @@ const tabScreenOptions = ({ route }) => ({
       Enrollment: 'people',
       Attendance: 'calendar',
       Reports:    'bar-chart',
+      Notif:      'notifications',
       Users:      'shield-checkmark',
       Home:       'home',
       Profile:    'person',
@@ -75,7 +77,7 @@ function AttendanceStack() {
   );
 }
 
-// ── Admin Tabs (5 tabs: Dashboard / Enrollment / Attendance / Reports / Users) ─
+// ── Admin Tabs (6 tabs) ───────────────────────────────────────────────────────
 function AdminTabs() {
   return (
     <Tab.Navigator screenOptions={tabScreenOptions}>
@@ -83,12 +85,13 @@ function AdminTabs() {
       <Tab.Screen name="Enrollment" component={EnrollmentStack} />
       <Tab.Screen name="Attendance" component={AttendanceStack} />
       <Tab.Screen name="Reports"    component={ReportsScreen} />
+      <Tab.Screen name="Notif"      component={NotificationsScreen} options={{ tabBarLabel: 'Notif' }} />
       <Tab.Screen name="Users"      component={UsersScreen} />
     </Tab.Navigator>
   );
 }
 
-// ── Staff Tabs (4 tabs: Dashboard / Enrollment / Attendance / Reports) ─────────
+// ── Staff Tabs (5 tabs) ───────────────────────────────────────────────────────
 function StaffTabs() {
   return (
     <Tab.Navigator screenOptions={tabScreenOptions}>
@@ -96,6 +99,7 @@ function StaffTabs() {
       <Tab.Screen name="Enrollment" component={EnrollmentStack} />
       <Tab.Screen name="Attendance" component={AttendanceStack} />
       <Tab.Screen name="Reports"    component={ReportsScreen} />
+      <Tab.Screen name="Notif"      component={NotificationsScreen} options={{ tabBarLabel: 'Notif' }} />
     </Tab.Navigator>
   );
 }
