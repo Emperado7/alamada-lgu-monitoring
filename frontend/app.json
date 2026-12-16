@@ -2,7 +2,7 @@
   "expo": {
     "name": "Alamada LGU Monitoring",
     "slug": "alamada-lgu-monitoring",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "owner": "alamada",
     "extra": {
       "eas": {
