@@ -82,7 +82,7 @@ export default function ParentAttendanceScreen() {
         renderItem={renderItem}
         contentContainerStyle={records.length === 0 ? styles.empty : styles.list}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); fetchData(); }} colors={['#1565C0']} />}
-        ListEmptyComponent={<EmptyState icon="calendar-outline" message="No attendance records found for this year." />}
+        ListEmptyComponent={<EmptyState icon="calendar-outline" title="No attendance records found for this year." />}
       />
     </View>
   );

@@ -146,7 +146,7 @@ export default function UsersScreen() {
         renderItem={renderItem}
         contentContainerStyle={users.length === 0 ? styles.empty : styles.list}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); fetchData(); }} colors={['#1565C0']} />}
-        ListEmptyComponent={<EmptyState icon="people-outline" message="No users found." />}
+        ListEmptyComponent={<EmptyState icon="people-outline" title="No users found." />}
       />
 
       {/* Create user modal */}

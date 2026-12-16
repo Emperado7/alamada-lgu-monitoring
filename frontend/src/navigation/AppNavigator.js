@@ -10,14 +10,14 @@ import { useAuth } from '../services/AuthContext';
 import LoginScreen from '../screens/LoginScreen';
 
 // ── Admin / Staff screens ─────────────────────────────────────────────────────
-import DashboardScreen        from '../screens/DashboardScreen';
-import EnrollmentListScreen   from '../screens/enrollment/EnrollmentListScreen';
-import EnrollmentFormScreen   from '../screens/enrollment/EnrollmentFormScreen';
-import ChildProfileScreen     from '../screens/enrollment/ChildProfileScreen';
-import AttendanceScreen       from '../screens/attendance/AttendanceScreen';
+import DashboardScreen         from '../screens/DashboardScreen';
+import EnrollmentListScreen    from '../screens/enrollment/EnrollmentListScreen';
+import EnrollmentFormScreen    from '../screens/enrollment/EnrollmentFormScreen';
+import ChildProfileScreen      from '../screens/enrollment/ChildProfileScreen';
+import AttendanceScreen        from '../screens/attendance/AttendanceScreen';
 import AttendanceHistoryScreen from '../screens/attendance/AttendanceHistoryScreen';
-import ReportsScreen          from '../screens/ReportsScreen';
-import UsersScreen            from '../screens/UsersScreen';
+import ReportsScreen           from '../screens/ReportsScreen';
+import UsersScreen             from '../screens/UsersScreen';
 
 // ── Parent screens ────────────────────────────────────────────────────────────
 import ParentDashboardScreen  from '../screens/ParentDashboardScreen';
@@ -26,6 +26,33 @@ import ParentAttendanceScreen from '../screens/ParentAttendanceScreen';
 
 const Stack = createStackNavigator();
 const Tab   = createBottomTabNavigator();
+
+// ── Tab bar shared options ────────────────────────────────────────────────────
+const tabScreenOptions = ({ route }) => ({
+  headerShown: false,
+  tabBarActiveTintColor:   '#1565C0',
+  tabBarInactiveTintColor: '#90A4AE',
+  tabBarStyle: {
+    backgroundColor: '#fff',
+    borderTopWidth: 1,
+    borderTopColor: '#E3F2FD',
+    height: 62,
+    paddingBottom: 8,
+  },
+  tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
+  tabBarIcon: ({ color, size }) => {
+    const icons = {
+      Dashboard:  'home',
+      Enrollment: 'people',
+      Attendance: 'calendar',
+      Reports:    'bar-chart',
+      Users:      'shield-checkmark',
+      Home:       'home',
+      Profile:    'person',
+    };
+    return <Ionicons name={icons[route.name] ?? 'circle'} size={size} color={color} />;
+  },
+});
 
 // ── Enrollment Stack ──────────────────────────────────────────────────────────
 function EnrollmentStack() {
@@ -48,72 +75,35 @@ function AttendanceStack() {
   );
 }
 
-// ── Admin / Staff Tab Navigator ───────────────────────────────────────────────
-function StaffTabs({ role }) {
+// ── Admin Tabs (5 tabs: Dashboard / Enrollment / Attendance / Reports / Users) ─
+function AdminTabs() {
   return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerShown: false,
-        tabBarActiveTintColor:   '#1565C0',
-        tabBarInactiveTintColor: '#90A4AE',
-        tabBarStyle: {
-          backgroundColor: '#fff',
-          borderTopWidth: 1,
-          borderTopColor: '#E3F2FD',
-          height: 62,
-          paddingBottom: 8,
-        },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
-        tabBarIcon: ({ color, size }) => {
-          const icons = {
-            Dashboard:  'home',
-            Enrollment: 'people',
-            Attendance: 'calendar',
-            Reports:    'bar-chart',
-            Users:      'shield-checkmark',
-          };
-          return <Ionicons name={icons[route.name] ?? 'circle'} size={size} color={color} />;
-        },
-      })}
-    >
+    <Tab.Navigator screenOptions={tabScreenOptions}>
       <Tab.Screen name="Dashboard"  component={DashboardScreen} />
       <Tab.Screen name="Enrollment" component={EnrollmentStack} />
       <Tab.Screen name="Attendance" component={AttendanceStack} />
       <Tab.Screen name="Reports"    component={ReportsScreen} />
-      {/* Users tab only visible to admin */}
-      {role === 'admin' && (
-        <Tab.Screen name="Users" component={UsersScreen} />
-      )}
+      <Tab.Screen name="Users"      component={UsersScreen} />
     </Tab.Navigator>
   );
 }
 
-// ── Parent Tab Navigator ──────────────────────────────────────────────────────
+// ── Staff Tabs (4 tabs: Dashboard / Enrollment / Attendance / Reports) ─────────
+function StaffTabs() {
+  return (
+    <Tab.Navigator screenOptions={tabScreenOptions}>
+      <Tab.Screen name="Dashboard"  component={DashboardScreen} />
+      <Tab.Screen name="Enrollment" component={EnrollmentStack} />
+      <Tab.Screen name="Attendance" component={AttendanceStack} />
+      <Tab.Screen name="Reports"    component={ReportsScreen} />
+    </Tab.Navigator>
+  );
+}
+
+// ── Parent Tabs (3 tabs: Home / Attendance / Profile) ─────────────────────────
 function ParentTabs() {
   return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerShown: false,
-        tabBarActiveTintColor:   '#1565C0',
-        tabBarInactiveTintColor: '#90A4AE',
-        tabBarStyle: {
-          backgroundColor: '#fff',
-          borderTopWidth: 1,
-          borderTopColor: '#E3F2FD',
-          height: 62,
-          paddingBottom: 8,
-        },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
-        tabBarIcon: ({ color, size }) => {
-          const icons = {
-            Home:       'home',
-            Attendance: 'calendar',
-            Profile:    'person',
-          };
-          return <Ionicons name={icons[route.name] ?? 'circle'} size={size} color={color} />;
-        },
-      })}
-    >
+    <Tab.Navigator screenOptions={tabScreenOptions}>
       <Tab.Screen name="Home"       component={ParentDashboardScreen} />
       <Tab.Screen name="Attendance" component={ParentAttendanceScreen} />
       <Tab.Screen name="Profile"    component={ParentProfileScreen} />
@@ -133,19 +123,11 @@ export default function AppNavigator() {
         {!user ? (
           <Stack.Screen name="Login" component={LoginScreen} />
         ) : user.role === 'parent' ? (
-          <Stack.Screen name="ParentMain">
-            {() => (
-              <Stack.Navigator screenOptions={{ headerShown: false }}>
-                <Stack.Screen name="ParentTabs"       component={ParentTabs} />
-                <Stack.Screen name="ParentAttendance" component={ParentAttendanceScreen} />
-                <Stack.Screen name="ParentProfile"    component={ParentProfileScreen} />
-              </Stack.Navigator>
-            )}
-          </Stack.Screen>
+          <Stack.Screen name="ParentMain" component={ParentTabs} />
+        ) : user.role === 'admin' ? (
+          <Stack.Screen name="AdminMain" component={AdminTabs} />
         ) : (
-          <Stack.Screen name="Main">
-            {() => <StaffTabs role={user.role} />}
-          </Stack.Screen>
+          <Stack.Screen name="StaffMain" component={StaffTabs} />
         )}
       </Stack.Navigator>
     </NavigationContainer>

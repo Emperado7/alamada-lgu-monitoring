@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
   StyleSheet, RefreshControl, Alert,
@@ -128,7 +128,9 @@ export default function ReportsScreen() {
     }
   };
 
-  useFocusEffect(useCallback(() => { fetchData(); }, [filterYear, filterGender, filterAgeMin, filterAgeMax]));
+  useFocusEffect(useCallback(() => { fetchData(); }, []));
+
+  useEffect(() => { fetchData(); }, [filterYear, filterGender, filterAgeMin, filterAgeMax]);
 
   const clearFilters = () => {
     setFilterGender('');

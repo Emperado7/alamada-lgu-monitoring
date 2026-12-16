@@ -62,7 +62,9 @@ export default function AttendanceHistoryScreen({ navigation }) {
     }
   };
 
-  useFocusEffect(useCallback(() => { fetchData(); }, [year, month, childId]));
+  useFocusEffect(useCallback(() => { fetchData(); }, []));
+
+  useEffect(() => { fetchData(); }, [year, month, childId]);
 
   const prevMonth = () => {
     if (month === 1) { setMonth(12); setYear(y => y - 1); }

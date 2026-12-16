@@ -108,8 +108,8 @@ export default function ParentDashboardScreen({ navigation }) {
         <Text style={styles.sectionTitle}>Quick View</Text>
         <View style={styles.actionsGrid}>
           {[
-            { label: 'Attendance History', icon: 'calendar',       screen: 'ParentAttendance' },
-            { label: 'Child Profile',      icon: 'person',         screen: 'ParentProfile' },
+            { label: 'Attendance History', icon: 'calendar', screen: 'Attendance' },
+            { label: 'Child Profile',      icon: 'person',   screen: 'Profile' },
           ].map((a) => (
             <TouchableOpacity
               key={a.label}
