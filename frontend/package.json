@@ -1,7 +1,7 @@
 {
   "name": "alamada-lgu-frontend",
   "version": "1.0.0",
-  "main": "expo-router/entry",
+  "main": "App.js",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
@@ -16,7 +16,6 @@
     "@react-navigation/stack": "^6.3.29",
     "axios": "^1.7.2",
     "expo": "~51.0.0",
-    "expo-router": "~3.5.0",
     "expo-status-bar": "~1.12.1",
     "metro-transform-plugins": "0.80.12",
     "react": "18.2.0",

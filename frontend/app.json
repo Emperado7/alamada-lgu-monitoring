@@ -3,7 +3,12 @@
     "name": "Alamada LGU Monitoring",
     "slug": "alamada-lgu-monitoring",
     "version": "1.0.0",
-    "owner": "emperado7",
+    "owner": "alamada",
+    "extra": {
+      "eas": {
+        "projectId": "2b52f86e-20c4-4011-b6be-5ae7e54faa33"
+      }
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
