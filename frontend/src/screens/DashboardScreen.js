@@ -159,6 +159,6 @@ const s = StyleSheet.create({
   statLabel:   { fontSize: 10, color: '#90A4AE', fontWeight: '700', textTransform: 'uppercase' },
   statVal:     { fontSize: 28, fontWeight: '900', marginTop: 2 },
   grid:        { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 10, marginTop: 4 },
-  quickBtn:    { width: '44%', margin: '3%', backgroundColor: '#fff', borderRadius: 14, padding: 18, alignItems: 'center', elevation: 2 },
+  quickBtn:    { width: '44%', margin: 6, backgroundColor: '#fff', borderRadius: 14, padding: 18, alignItems: 'center', elevation: 2 },
   quickLabel:  { fontSize: 12, fontWeight: '600', color: '#1A237E', marginTop: 8, textAlign: 'center' },
 });

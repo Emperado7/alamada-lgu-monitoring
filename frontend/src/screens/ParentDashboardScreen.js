@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
 
   actionsGrid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6, marginTop: 4 },
   actionBtn: {
-    width: '45%', margin: '2.5%', backgroundColor: '#fff',
+    width: '45%', margin: 8, backgroundColor: '#fff',
     borderRadius: 14, padding: 22, alignItems: 'center',
     elevation: 2, shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.1, shadowRadius: 2,
