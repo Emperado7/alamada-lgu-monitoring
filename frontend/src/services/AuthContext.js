@@ -9,10 +9,14 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     // Restore session on app start
-    AsyncStorage.getItem('user').then((raw) => {
-      if (raw) setUser(JSON.parse(raw));
-      setLoading(false);
-    });
+    AsyncStorage.getItem('user')
+      .then((raw) => {
+        if (raw) setUser(JSON.parse(raw));
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
   }, []);
 
   const signIn = async (userData) => {
